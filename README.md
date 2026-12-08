@@ -38,7 +38,15 @@ The sandbox this was written in blocks Google's Android SDK/Maven servers, so th
    ```
    It prints the 4 values to add under **Settings → Secrets and variables → Actions**: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Then push (or run the workflow again) and download **`PizzaStack-android-release`** (signed `.apk` + `.aab`). **Back the keystore up — you cannot update the app in any store without it.** Never commit it to git.
    Until the secrets exist, CI still builds a release APK + AAB with a throwaway key, uploaded as `PizzaStack-android-release-THROWAWAY-KEY-NOT-FOR-STORES`, only to prove the release pipeline works. Those files must not be published.
-4. Pushing a tag like `v1.0.0` also publishes everything as a GitHub Release.
+4. **Automatic Google Play uploads** (optional, after the app exists in Play Console):
+   1. Do the **first upload by hand** in Play Console (create the app, upload the signed `.aab`, accept *Play App Signing*). Google's API cannot create an app.
+   2. In [Google Cloud Console](https://console.cloud.google.com/), enable the **Google Play Android Developer API**, create a **service account**, and download a **JSON key** for it.
+   3. In Play Console > **Users and permissions** > *Invite new users*, invite the service account's e-mail and give it **Release apps to testing tracks** (and **Release to production** if you want production uploads) for Pizza Stack.
+   4. Add the whole JSON file as the repository secret **`PLAY_SERVICE_ACCOUNT_JSON`**.
+   5. Push a tag (`git tag v1.2.0 && git push origin v1.2.0`). CI builds the signed AAB with versionName `1.2.0` and uploads it to the **internal** testing track. To upload somewhere else, set the repository variable `PLAY_TRACK` (`alpha`, `beta` or `production`), or use *Actions > Run workflow* and type a track in **play_track**.
+   6. While the app has never been published, Play only accepts draft releases: set the repository variable `PLAY_RELEASE_STATUS` to `draft`, and remove it after the first release goes live.
+   The "What's new" text comes from `distribution/whatsnew/whatsnew-en-US` (max 500 characters). The version code is the workflow run number, so every upload is higher than the last.
+5. Pushing a tag like `v1.0.0` also publishes everything as a GitHub Release.
 
 Prefer building locally? Install Android Studio (JDK 21) and run `npm run android:debug` (APK lands in `android/app/build/outputs/apk/debug/`) or `npm run android:release`. Desktop installers: `npm run dist:win|linux|mac` (build each on its own OS).
 
