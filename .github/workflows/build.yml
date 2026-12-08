@@ -64,7 +64,7 @@ jobs:
         working-directory: android
         env:
           VERSION_CODE: '${{ github.run_number }}'
-          VERSION_NAME: '1.1.${{ github.run_number }}'
+          VERSION_NAME: '1.2.${{ github.run_number }}'
           ANDROID_KEYSTORE_PASSWORD: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}'
           ANDROID_KEY_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}'
           ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}'
@@ -148,7 +148,7 @@ jobs:
     runs-on: macos-26
     env:
       BUNDLE_ID: com.pizzatechnologies.pizzastack
-      APP_VERSION: ${{ vars.IOS_VERSION || '1.1.0' }}     # repository variable IOS_VERSION overrides it (must go UP with each App Store release)
+      APP_VERSION: ${{ vars.IOS_VERSION || '1.2.0' }}     # repository variable IOS_VERSION overrides it (must go UP with each App Store release)
       BUILD_NUMBER: ${{ github.run_number }}              # must go up with every upload to App Store Connect
     steps:
       - uses: actions/checkout@v4
