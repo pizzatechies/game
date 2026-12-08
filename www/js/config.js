@@ -6,7 +6,7 @@ window.PT.config = {
   studio: 'Pizza Technologies',
   studioUrl: 'https://pizzatechnologies.com',
   game: 'Pizza Stack',
-  version: '1.1.0',
+  version: '1.2.0',
 
   /* ONLINE: base URL of the score server (see /server). Leave '' to run fully offline.
    * Example: 'https://scores.pizzatechnologies.com'. The game works with or without it. */

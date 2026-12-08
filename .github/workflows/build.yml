@@ -6,6 +6,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      play_track:
+        description: 'Also upload the signed AAB to this Google Play track (internal, alpha, beta or production). Leave empty to skip.'
+        required: false
+        default: ''
 
 permissions:
   contents: write   # needed to attach files to a GitHub Release on tags
@@ -59,7 +64,7 @@ jobs:
         working-directory: android
         env:
           VERSION_CODE: '${{ github.run_number }}'
-          VERSION_NAME: '1.1.${{ github.run_number }}'
+          VERSION_NAME: '1.2.${{ github.run_number }}'
           ANDROID_KEYSTORE_PASSWORD: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}'
           ANDROID_KEY_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}'
           ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}'
@@ -67,7 +72,10 @@ jobs:
         run: |
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+          # A release tag sets the visible version: v1.2.0 -> versionName 1.2.0
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then export VERSION_NAME="${GITHUB_REF_NAME#v}"; fi
           ./gradlew --no-daemon assembleRelease bundleRelease
+          rm -f "$RUNNER_TEMP/release.keystore"
       - if: steps.sign.outputs.have == 'true'
         uses: actions/upload-artifact@v4
         with:
@@ -75,6 +83,38 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/*.apk
             android/app/build/outputs/bundle/release/*.aab
+
+      # Google Play upload. Runs on release tags (v*) and on manual runs that name a track.
+      # Needs the PLAY_SERVICE_ACCOUNT_JSON secret (README: "Automatic Google Play uploads").
+      # The app must already exist in Play Console with one manual upload: Google's API cannot create apps.
+      - name: Decide Google Play upload
+        id: play
+        if: steps.sign.outputs.have == 'true'
+        env:
+          SA: '${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}'
+          INPUT_TRACK: '${{ github.event.inputs.play_track }}'
+          TAG_TRACK: '${{ vars.PLAY_TRACK }}'
+        run: |
+          track=""
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then track="${TAG_TRACK:-internal}"; fi
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then track="$INPUT_TRACK"; fi
+          if [ -n "$track" ] && [ -z "$SA" ]; then
+            echo "::notice::Skipping Google Play upload to '$track': add the PLAY_SERVICE_ACCOUNT_JSON secret (see README)."; track=""
+          fi
+          case "$track" in ""|internal|alpha|beta|production) ;; *) echo "::error::Unknown Play track '$track'"; exit 1;; esac
+          echo "track=$track" >> "$GITHUB_OUTPUT"
+      - name: Upload AAB to Google Play
+        if: steps.sign.outputs.have == 'true' && steps.play.outputs.track != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: '${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}'
+          packageName: com.pizzatechnologies.pizzastack
+          releaseFiles: android/app/build/outputs/bundle/release/*.aab
+          track: '${{ steps.play.outputs.track }}'
+          # 'completed' publishes to the track. Set the repository variable PLAY_RELEASE_STATUS to 'draft'
+          # while the app has never been published (Play rejects 'completed' for draft apps).
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          whatsNewDirectory: distribution/whatsnew
 
       # No signing secrets yet? Prove the release pipeline (APK + AAB) still builds, using a THROWAWAY key.
       # These files are NOT official: they cannot be published or updated. Add the 4 secrets (README) for the real thing.
@@ -108,7 +148,7 @@ jobs:
     runs-on: macos-26
     env:
       BUNDLE_ID: com.pizzatechnologies.pizzastack
-      APP_VERSION: ${{ vars.IOS_VERSION || '1.1.0' }}     # repository variable IOS_VERSION overrides it (must go UP with each App Store release)
+      APP_VERSION: ${{ vars.IOS_VERSION || '1.2.0' }}     # repository variable IOS_VERSION overrides it (must go UP with each App Store release)
       BUILD_NUMBER: ${{ github.run_number }}              # must go up with every upload to App Store Connect
     steps:
       - uses: actions/checkout@v4
