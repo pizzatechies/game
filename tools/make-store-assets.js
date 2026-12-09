@@ -100,9 +100,9 @@ const MISSIONS = { date: dstr(today), list: [mission('height', 'Reach 25 layers 
     '03-pizza-fever': ['CHAIN PERFECTS FOR PIZZA FEVER', '8 in a row sets the stack on fire', ['#ff5d3a', '#6a1b9a']],
     '04-city-lights': ['CLIMB THROUGH 5 WORLDS', 'From the kitchen to city lights', ['#3d3a8c', '#e0662a']],
     '05-orbit-galaxy': ['ALL THE WAY TO THE GALAXY', 'Stack high enough to reach space', ['#1c1030', '#a3318a']],
-    '06-shop': ['UNLOCK 8 PIZZA STYLES', 'Earn coins every run', ['#ffcc4d', '#d2542a']],
+    '06-shop': ['UNLOCK 8 PIZZAS', 'Earn coins and upgrade your kitchen', ['#ffcc4d', '#d2542a']],
     '07-daily-missions': ['DAILY REWARDS & MISSIONS', 'A new reason to play every day', ['#4fb86a', '#1d5a6a']],
-    '08-game-over': ['BEAT YOUR BEST', 'Instant restart. Just one more try', ['#ff7a45', '#4a1d5a']]
+    '08-game-over': ['NO ADS. JUST PIZZA.', 'Plays offline. Instant restart', ['#ff7a45', '#4a1d5a']]
   };
   async function caption(T, shots) {
     const [OW, OH] = T.out, k = OW / 1080, [fl, ft, fw] = T.frame, fh = Math.round(fw * T.H / T.W);   // the framed screenshot keeps the capture's aspect ratio
