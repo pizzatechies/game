@@ -10,6 +10,10 @@ body{background:radial-gradient(circle at 50% 30%,#3a2013,#140a06 70%)}
 
 #app{position:fixed;inset:0;display:flex;justify-content:center;align-items:stretch}
 #stage{position:relative;height:100%;width:min(100vw,calc(100dvh*.58));max-width:100vw;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(0,0,0,.7)}
+/* Interface scale for small screens (set by PT.game.resize; 1 on normal phones) */
+#stage .screen,#stage .modal,#hud,#hint,#toast{zoom:var(--ui,1)}
+/* Short, squarish screens (Flip cover screen, short windows): use the full width instead of a thin portrait strip */
+@media (max-height:520px){#stage{width:min(100vw,calc(100dvh*1.15))}}
 #cv{position:absolute;inset:0;display:block}
 
 /* gutters (desktop / wide screens) */

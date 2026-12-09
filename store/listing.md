@@ -27,7 +27,7 @@ Alternatives:
 - `One-tap pizza stacking. Chain perfects, ignite Pizza Fever, reach the galaxy!` (77)
 - `Stack pizza layers, chain perfect drops and climb to the Pizza Galaxy.` (70)
 
-**Full description** (1987 chars, 4000 max):
+**Full description** (1986 chars, 4000 max):
 
 ```
 PIZZA STACK: THE ONE-TAP PIZZA TOWER GAME
@@ -39,7 +39,7 @@ Pizza Stack is quick to learn, tough to master and very hard to put down. One fi
 PERFECT DROPS AND PIZZA FEVER
 • Land a PERFECT drop to keep every slice of cheese, and hear a musical note that rises with your combo
 • Chain perfects to grow your pizza back wider, one layer at a time
-• Hit 8 perfects in a row to ignite PIZZA FEVER: rainbow pizzas, bonus points on every layer and a far more forgiving drop zone
+• Hit 8 perfects in a row to ignite PIZZA FEVER: rainbow pizzas, double coins, bonus points and a far more forgiving drop zone
 
 CLIMB THROUGH FIVE WORLDS
 Your tower rises from the kitchen counter all the way to the stars:
