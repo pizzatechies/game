@@ -77,8 +77,8 @@ Optional line to add under "PLAY ANYWHERE" ONLY once the leaderboard server is d
 - User-chosen display name (optional, shown on the leaderboard).
 - No location, contacts, photos, microphone or camera. No account or login.
 - Data can be deleted on request (support email) [CONFIRM].
-Have a lawyer review `www/privacy.html` and host it at a public URL before submitting. The store form needs that URL.
+**Privacy policy URL:** `https://pizzastack.pizzatechnologies.dpdns.org/privacy.html` (published from `www/privacy.html` by the Pages workflow). Have a lawyer review it.
 
 ## 4. Placeholders to replace [CONFIRM]
-- Support email `support@pizzatechnologies.com` and website `https://pizzatechnologies.com` are placeholders in `www/js/config.js` and `www/privacy.html`; make sure you control them.
+- Support email `support@pizzatechnologies.com` is a placeholder in `www/js/config.js` and `www/privacy.html`; make sure you control them.
 - Developer / company name exactly as registered with the store.

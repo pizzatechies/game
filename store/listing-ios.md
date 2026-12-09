@@ -31,9 +31,9 @@ The app is **iPhone only** (portrait), so no iPad screenshots are needed. To add
 
 **Category:** Primary **Games**, subcategories **Arcade** and **Casual**.
 **Copyright:** `2026 Pizza Technologies` [CONFIRM the legal entity name]
-**Support URL:** your support page, e.g. `https://pizzatechnologies.com/support` [CONFIRM; required]
-**Marketing URL:** `https://pizzatechnologies.com` [optional]
-**Privacy Policy URL:** the public URL of `www/privacy.html` (e.g. via GitHub Pages) [CONFIRM; **required**]
+**Support URL:** `https://pizzastack.pizzatechnologies.dpdns.org/` [CONFIRM; required]
+**Marketing URL:** `https://pizzatechnologies.dpdns.org` [optional]
+**Privacy Policy URL:** `https://pizzastack.pizzatechnologies.dpdns.org/privacy.html` (**required**)
 
 ## 3. App Store Connect answers (drafts, [CONFIRM] each one)
 

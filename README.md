@@ -102,9 +102,23 @@ node server/server.js
 ```
 Then set `apiBase: 'https://your-server'` in `config.js`, and point a Stripe webhook (`checkout.session.completed`) at `https://your-server/api/stripe/webhook`. Scores are sanity-checked (max points per layer, max tap rate) and rate-limited. Until `apiBase` is set the game is simply 100 % offline with a local leaderboard.
 
+## Website and privacy policy
+
+The web game and the privacy policy are published by `.github/workflows/pages.yml` on every push to `main` that changes `www/`:
+
+- Game: **https://pizzastack.pizzatechnologies.dpdns.org/**
+- Privacy policy (for the store forms): **https://pizzastack.pizzatechnologies.dpdns.org/privacy.html**
+
+One-time setup:
+1. **DNS (DigitalPlat dashboard):** add a `CNAME` record with name `pizzastack` and target `pizzatechies.github.io`. Leave the existing `A` records for the company site alone.
+2. **GitHub:** go to **Settings > Pages**. Set *Source* to **GitHub Actions**, set *Custom domain* to `pizzastack.pizzatechnologies.dpdns.org`, save, and tick **Enforce HTTPS** once GitHub has issued the certificate (up to an hour).
+3. Re-run **Actions > Deploy web version (GitHub Pages)**, or push to `main`.
+
+Until this is live, GitHub also shows the policy at https://github.com/pizzatechies/game/blob/main/PRIVACY.md.
+
 ## Before you publish (checklist)
 - [ ] Replace `support@pizzatechnologies.com` / `studioUrl` in `config.js` with addresses you control.
-- [ ] Host `www/privacy.html` (a template — have it reviewed) and enter its URL in Play Console; complete **Data safety** (no ads; only optional online scores) and the **content rating** questionnaire.
+- [ ] Enter the privacy policy URL `https://pizzastack.pizzatechnologies.dpdns.org/privacy.html` in Play Console (have the policy reviewed); complete **Data safety** (no ads; only optional online scores) and the **content rating** questionnaire.
 - [ ] iPhone: complete the iOS list in [`store/listing-ios.md`](store/listing-ios.md) (Apple Developer membership, App Store Connect record, screenshots, App Privacy answers).
 - [ ] Play Console needs a 512×512 icon (`www/icons/icon-512.png`), a feature graphic and screenshots — grab them from the running game.
 - [ ] Desktop installers are unsigned (Windows SmartScreen / macOS Gatekeeper will warn). Add a code-signing certificate via electron-builder env vars when you have one.

@@ -4,7 +4,7 @@
 window.PT = window.PT || {};
 window.PT.config = {
   studio: 'Pizza Technologies',
-  studioUrl: 'https://pizzatechnologies.com',
+  studioUrl: 'https://pizzatechnologies.dpdns.org',
   game: 'Pizza Stack',
   version: '1.2.0',
 

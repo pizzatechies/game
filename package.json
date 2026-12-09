@@ -32,7 +32,7 @@
     "electron": "^44.7.0",
     "electron-builder": "^26.15.3"
   },
-  "homepage": "https://pizzatechnologies.com",
+  "homepage": "https://pizzastack.pizzatechnologies.dpdns.org",
   "build": {
     "appId": "com.pizzatechnologies.pizzastack",
     "productName": "Pizza Stack",
