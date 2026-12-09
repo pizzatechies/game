@@ -27,34 +27,53 @@ Alternatives:
 - `One-tap pizza stacking. Chain perfects, ignite Pizza Fever, reach the galaxy!` (77)
 - `Stack pizza layers, chain perfect drops and climb to the Pizza Galaxy.` (70)
 
-**Full description** (1276 chars, 4000 max):
+**Full description** (1987 chars, 4000 max):
 
 ```
-PIZZA STACK - THE ONE-TAP ARCADE GAME YOU CAN'T PUT DOWN
+PIZZA STACK: THE ONE-TAP PIZZA TOWER GAME
 
-A pizza slides across the screen. Tap at just the right moment to drop it on your tower! Anything hanging over the edge gets sliced off, so every sloppy drop makes your stack narrower. Nail a PERFECT drop to keep your stack strong, and see how high you can build.
+A fresh pizza slides across the screen. Tap to drop it onto your tower. Line it up perfectly and your stack stays strong. Miss, and whatever hangs over the edge gets sliced off and tumbles away, leaving you a smaller pizza to build on. How high can you stack before you run out of pizza?
 
-HOW HIGH CAN YOU GO?
-• One-tap controls: easy to learn, hard to put down
-• Chain PERFECT drops to build combos. Every perfect plays a rising musical note
-• 8 perfects in a row ignites PIZZA FEVER: rainbow pizzas, double coins and extra-forgiving drops
-• Climb through five worlds: the Kitchen, the Rooftop, City Lights, Orbit and the Pizza Galaxy
+Pizza Stack is quick to learn, tough to master and very hard to put down. One finger, one tap, endless "just one more try" runs.
 
-COLLECT, UNLOCK, UPGRADE
-• Earn coins on every run and unlock 8 pizza styles: Margherita, Pepperoni, Veggie Supreme, Hawaiian, Four Cheese, Inferno, Galaxy Pie and the Golden Pizza
-• Upgrade your Thicker Dough, Coin Magnet and Chef's Eye
-• Claim daily rewards with a 7-day streak and take on three fresh missions every day
+PERFECT DROPS AND PIZZA FEVER
+• Land a PERFECT drop to keep every slice of cheese, and hear a musical note that rises with your combo
+• Chain perfects to grow your pizza back wider, one layer at a time
+• Hit 8 perfects in a row to ignite PIZZA FEVER: rainbow pizzas, bonus points on every layer and a far more forgiving drop zone
 
-PLAY ANYWHERE
-• Works fully offline: no connection needed
-• Chill lofi-pop soundtrack (you can switch it off)
-• Quick runs and instant restart for "just one more try" sessions
-• Free to play with NO ads: no banners, no pop-ups, no videos
+CLIMB THROUGH FIVE WORLDS
+Your tower rises from the kitchen counter all the way to the stars:
+• The Kitchen
+• Rooftop
+• City Lights
+• Orbit
+• Pizza Galaxy
+The sky changes as you climb, from warm kitchen light to a sunset skyline, glowing city nights and deep space.
 
-Made with love by Pizza Technologies.
+UNLOCK 8 PIZZAS
+Earn coins on every run and collect them all: Margherita, Pepperoni, Veggie Supreme, Hawaiian, Four Cheese, Inferno, Galaxy Pie and the legendary Golden Pizza.
+
+UPGRADE YOUR KITCHEN
+• Thicker Dough: start every run with a wider base
+• Coin Magnet: earn more coins on every run
+• Chef's Eye: widen the window for a perfect drop
+
+COME BACK EVERY DAY
+• Daily rewards with a 7-day streak bonus
+• Three fresh missions every day: reach new heights, land perfect drops, build big combos and more
+
+MADE FOR PLAYING ANYWHERE
+• 100% ad-free: no banners, no pop-ups, no videos, ever
+• Plays fully offline: no internet connection needed
+• No account or sign-up needed
+• Original lofi-pop soundtrack and satisfying sound effects (switch them off any time)
+• Light haptic feedback on perfect drops
+• Instant restart for quick sessions on the bus, in a queue or on the sofa
+
+Free to play. Made with love by Pizza Technologies.
 ```
 
-Optional line to add under "PLAY ANYWHERE" ONLY once the leaderboard server is deployed (`apiBase` set in `www/js/config.js`); until then the leaderboard is local only, so do not advertise it:
+Optional line to add under "MADE FOR PLAYING ANYWHERE" ONLY once the leaderboard server is deployed (`apiBase` set in `www/js/config.js`); until then the leaderboard is local only, so do not advertise it:
 `• [ADD ONLY ONCE THE SCORE SERVER IS LIVE] Compete for a spot on the Top Chefs leaderboard when you're online`
 
 **What's new (v1.0.0):** `First release of Pizza Stack! Tap, stack and chase the Pizza Galaxy.`
@@ -77,8 +96,8 @@ Optional line to add under "PLAY ANYWHERE" ONLY once the leaderboard server is d
 - User-chosen display name (optional, shown on the leaderboard).
 - No location, contacts, photos, microphone or camera. No account or login.
 - Data can be deleted on request (support email) [CONFIRM].
-Have a lawyer review `www/privacy.html` and host it at a public URL before submitting. The store form needs that URL.
+**Privacy policy URL:** `https://pizzastack.pizzatechnologies.dpdns.org/privacy.html` (published from `www/privacy.html` by the Pages workflow). Have a lawyer review it.
 
 ## 4. Placeholders to replace [CONFIRM]
-- Support email `support@pizzatechnologies.com` and website `https://pizzatechnologies.com` are placeholders in `www/js/config.js` and `www/privacy.html`; make sure you control them.
+- Support email `support@pizzatechnologies.com` is a placeholder in `www/js/config.js` and `www/privacy.html`; make sure you control them.
 - Developer / company name exactly as registered with the store.
