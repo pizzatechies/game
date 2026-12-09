@@ -11,6 +11,10 @@ on:
         description: 'Also upload the signed AAB to this Google Play track (internal, alpha, beta or production). Leave empty to skip.'
         required: false
         default: ''
+      galaxy_upload:
+        description: 'Also upload the signed APK to Samsung Galaxy Store and submit it for review'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # needed to attach files to a GitHub Release on tags
@@ -24,7 +28,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
-      - run: for f in www/js/*.js; do node --check "$f"; done
+      - run: for f in www/js/*.js tools/galaxy-upload.js; do node --check "$f"; done
       - name: No ad code or ad SDKs in the app
         run: |
           ! grep -rniE 'levelplay|ironsource|unityads|adsbygoogle|googlesyndication|admob|NSUserTrackingUsageDescription|SKAdNetwork' www android/app/src android/app/*.gradle android/*.gradle ios/App/App ios/App/Podfile package.json
@@ -115,6 +119,21 @@ jobs:
           # while the app has never been published (Play rejects 'completed' for draft apps).
           status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
           whatsNewDirectory: distribution/whatsnew
+
+      # Samsung Galaxy Store upload + submit for review. Runs on release tags (v*) and on manual runs with galaxy_upload ticked.
+      # Needs GALAXY_SERVICE_ACCOUNT_ID, GALAXY_PRIVATE_KEY and GALAXY_CONTENT_ID (README: "Automatic Galaxy Store uploads").
+      # The app must already be registered and released once in Seller Portal: Samsung's API cannot create apps.
+      - name: Upload APK to Galaxy Store
+        if: steps.sign.outputs.have == 'true' && (startsWith(github.ref, 'refs/tags/v') || github.event.inputs.galaxy_upload == 'true')
+        env:
+          GALAXY_SERVICE_ACCOUNT_ID: '${{ secrets.GALAXY_SERVICE_ACCOUNT_ID }}'
+          GALAXY_PRIVATE_KEY: '${{ secrets.GALAXY_PRIVATE_KEY }}'
+          GALAXY_CONTENT_ID: '${{ secrets.GALAXY_CONTENT_ID }}'
+        run: |
+          if [ -z "$GALAXY_SERVICE_ACCOUNT_ID" ] || [ -z "$GALAXY_PRIVATE_KEY" ] || [ -z "$GALAXY_CONTENT_ID" ]; then
+            echo "::notice::Skipping Galaxy Store upload: add the GALAXY_* secrets (see README)."; exit 0
+          fi
+          node tools/galaxy-upload.js "$(ls android/app/build/outputs/apk/release/*.apk | head -1)"
 
       # No signing secrets yet? Prove the release pipeline (APK + AAB) still builds, using a THROWAWAY key.
       # These files are NOT official: they cannot be published or updated. Add the 4 secrets (README) for the real thing.

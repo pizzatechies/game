@@ -46,7 +46,14 @@ The sandbox this was written in blocks Google's Android SDK/Maven servers, so th
    5. Push a tag (`git tag v1.2.0 && git push origin v1.2.0`). CI builds the signed AAB with versionName `1.2.0` and uploads it to the **internal** testing track. To upload somewhere else, set the repository variable `PLAY_TRACK` (`alpha`, `beta` or `production`), or use *Actions > Run workflow* and type a track in **play_track**.
    6. While the app has never been published, Play only accepts draft releases: set the repository variable `PLAY_RELEASE_STATUS` to `draft`, and remove it after the first release goes live.
    The "What's new" text comes from `distribution/whatsnew/whatsnew-en-US` (max 500 characters). The version code is the workflow run number, so every upload is higher than the last.
-5. Pushing a tag like `v1.0.0` also publishes everything as a GitHub Release.
+5. **Automatic Samsung Galaxy Store uploads** (optional, after the app is live on Galaxy Store):
+   1. In [Seller Portal](https://seller.samsungapps.com), your account needs **commercial seller status** (Samsung requires it to distribute Android apps), and the app must be **registered and released once by hand** with the signed `.apk`. Samsung's API cannot create apps.
+   2. Copy the app's 12-digit **content ID** from its Seller Portal page.
+   3. Go to **Assistance > API Service**, create a **service account** with the **Content Publish** (`publishing`) scope, and download its **private key**. Samsung shows it only once.
+   4. Add the repository secrets **`GALAXY_SERVICE_ACCOUNT_ID`**, **`GALAXY_PRIVATE_KEY`** (the whole key file, including the `-----BEGIN` and `-----END` lines) and **`GALAXY_CONTENT_ID`**.
+   5. Each `v*` tag then uploads the signed APK as an update, removes the previous binary, and submits it for review. Samsung e-mails you the result. For a manual run, tick **galaxy_upload** under *Actions > Run workflow*.
+   To check the setup without changing anything, run it on your computer with `GALAXY_DRY_RUN=true node tools/galaxy-upload.js`, with the three values set as environment variables. If the app is still under review, the upload fails until the review finishes.
+6. Pushing a tag like `v1.0.0` also publishes everything as a GitHub Release.
 
 Prefer building locally? Install Android Studio (JDK 21) and run `npm run android:debug` (APK lands in `android/app/build/outputs/apk/debug/`) or `npm run android:release`. Desktop installers: `npm run dist:win|linux|mac` (build each on its own OS).
 
