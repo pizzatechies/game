@@ -185,7 +185,7 @@
         g.aiWait -= dt;
         const top = g.layers[g.layers.length - 1];
         if (g.aiWait <= 0 && Math.abs(c.x - top.x) < 3 + (Math.random() < .25 ? 14 : 0)) { tap(); g.aiWait = .1; }
-        if (g.layers.length > 5 || g.over) { G = newState(true); return; }
+        if (g.layers.length > (H < 600 ? 3 : 5) || g.over) { G = newState(true); return; }   // short screens: a smaller demo tower
       }
     }
     for (const l of g.layers) if (l.sq > 0) l.sq = Math.max(0, l.sq - dt * 5);
@@ -378,11 +378,14 @@
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
     baseY = H * .84;
+    // Small screens (e.g. a Galaxy Z Flip cover screen): shrink the HTML interface to fit. Normal phones keep 1.
+    const ui = Math.max(.45, Math.min(1, w / 360, h / 600));
+    stageEl.style.setProperty('--ui', ui.toFixed(3));
   }
   function frame(now) {
     if (!running) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    baseY = G && G.demo ? H * .7 : H * .84;
+    baseY = G && G.demo ? H * (H < 600 ? .79 : .7) : H * .84;
     update(dt); draw();
     requestAnimationFrame(frame);
   }
